@@ -6,3 +6,4 @@
 ### [日常维护](https://github.com/FederatedAI/FATE-Flow/wiki/%E6%97%A5%E5%B8%B8%E7%BB%B4%E6%8A%A4)
 ### 常见监控
 ### [常见问题排查](https://github.com/FederatedAI/FATE-Flow/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5)
+### [API 签名说明](https://github.com/FederatedAI/FATE-Flow/wiki/API-%E7%AD%BE%E5%90%8D%E8%AF%B4%E6%98%8E)
