@@ -42,7 +42,7 @@ Flow HTTP API 在 1.7.0 新增了签名鉴权，如果在配置文件里设置�
 
 `400 Invalid TIMESTAMP` `TIMESTAMP` 无法解析
 
-`425 TIMESTAMP is more than 60 seconds away from the server time` header 中的 timestamp 与服务器时间相差超过 60 秒
+`425 TIMESTAMP is more than 60 seconds away from the server time` header 中的 `TIMESTAMP` 与服务器时间相差超过 60 秒
 
 `401 Unknown APP_KEY` header 中的 `APP_KEY` 与 Flow 配置文件中的 `http_app_key` 不一致
 
