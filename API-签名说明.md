@@ -20,11 +20,11 @@ Flow HTTP API 在 1.7.0 新增了签名鉴权，如果在配置文件里设置�
 
 请求路径+查询参数，如没有查询参数则不需要末尾的 `?`，如 `/v1/job/submit` 或 `/v1/data/upload?table_name=dvisits_hetero_guest&namespace=experiment`
 
-如果 `Content-Type` 为 `application/json`，则为原始 JSON，无需进行任何处理；如果不是，此项使用空字符串填充
+如果 `Content-Type` 为 `application/json`，则为原始 JSON，即 request body；如果不是，此项使用空字符串填充
 
 如果 `Content-Type` 为 `application/x-www-form-urlencoded` 或 `multipart/form-data`，则需要把所有参数以字母顺序排序并 `urlencode`，转码方式参照 RFC 3986（即除 `a-zA-Z0-9-._~` 以外的字符都要转码），注意文件不参与签名；如果不是，此项使用空字符串填充
 
-#### 2. 把每项参数用换行符 `\n` 连接然后以 `ASCII` 编码
+#### 2. 把所有参数用换行符 `\n` 连接然后以 `ASCII` 编码
 
 #### 3. 使用 `HMAC-SHA1` 算法，以 Flow 配置文件中的 `http_secret_key` 为密钥，算出二进制摘要
 
