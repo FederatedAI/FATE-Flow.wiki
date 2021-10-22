@@ -6,4 +6,30 @@ Flow HTTP API 在 1.7.0 新增了签名鉴权，如果在配置文件里设置�
 
 `APP_KEY`：需与 Flow 配置文件中的 `http_app_key` 一致
 
-`SIGNATURE`：基于 Flow 配置文件中的 `http_secret_key` 和请求参数生成的签名，生成方法如下
+`SIGNATURE`：基于 Flow 配置文件中的 `http_secret_key` 和请求参数生成的签名
+
+### 签名生成方法
+
+#### 1. 按照顺序组合下列内容
+
+`TIMESTAMP`
+
+`NONCE`
+
+`APP_KEY`
+
+请求路径+查询参数，如没有查询参数则不需要末尾的 `?`，如 `/v1/job/submit` 或 `/v1/data/upload?table_name=dvisits_hetero_guest&namespace=experiment`
+
+如果 `Content-Type` 为 `application/json`，则为原始 JSON，无需进行任何处理；如果不是，此项使用空字符串填充
+
+如果 `Content-Type` 为 `application/x-www-form-urlencoded` 或 `multipart/form-data`，则需要把所有参数以字母顺序排序并 `urlencode`，转码方式参照 RFC 3986（即除 `a-zA-Z0-9-._~` 以外的字符都要转码），注意文件不参与签名；如果不是，此项使用空字符串填充
+
+#### 2. 把每项参数用换行符 `\n` 连接然后以 `ASCII` 编码
+
+#### 3. 使用 `HMAC-SHA1` 算法，以 Flow 配置文件中的 `http_secret_key` 为密钥，算出二进制摘要
+
+#### 4. 使用 base64 编码二进制摘要
+
+#### 示例
+
+可以参考 [Fate SDK](https://github.com/FederatedAI/FATE/blob/develop-1.7/python/fate_client/flow_sdk/client/base.py#L63) 的签名方法或 [Fate Flow](https://github.com/FederatedAI/FATE-Flow/blob/develop-1.7.0/python/fate_flow/apps/__init__.py#L104) 的校验方法
