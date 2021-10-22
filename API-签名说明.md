@@ -33,3 +33,17 @@ Flow HTTP API 在 1.7.0 新增了签名鉴权，如果在配置文件里设置�
 #### 示例
 
 可以参考 [Fate SDK](https://github.com/FederatedAI/FATE/blob/develop-1.7/python/fate_client/flow_sdk/client/base.py#L63) 的签名方法或 [Fate Flow](https://github.com/FederatedAI/FATE-Flow/blob/develop-1.7.0/python/fate_flow/apps/__init__.py#L104) 的校验方法
+
+### 错误码
+
+`400 Bad Request` 请求参数既有 json 又有 form
+
+`401 Unauthorized` 缺少其中一个 header
+
+`400 Invalid TIMESTAMP` timestamp 无法解析
+
+`425 TIMESTAMP is more than 60 seconds away from the server time` header 中的 timestamp 与服务器时间相差超过 60 秒
+
+`401 Unknown APP_KEY` header 中的 `APP_KEY` 与 Flow 配置文件中的 `http_app_key` 不一致
+
+`403 Forbidden` 签名校验失败
