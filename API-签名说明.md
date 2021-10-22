@@ -36,11 +36,11 @@ Flow HTTP API 在 1.7.0 新增了签名鉴权，如果在配置文件里设置�
 
 ### 错误码
 
-`400 Bad Request` 请求参数既有 json 又有 form
+`400 Bad Request` request body 既有 json 又有 form
 
 `401 Unauthorized` 缺少其中一个 header
 
-`400 Invalid TIMESTAMP` timestamp 无法解析
+`400 Invalid TIMESTAMP` `TIMESTAMP` 无法解析
 
 `425 TIMESTAMP is more than 60 seconds away from the server time` header 中的 timestamp 与服务器时间相差超过 60 秒
 
