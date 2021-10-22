@@ -38,7 +38,7 @@ Flow HTTP API 在 1.7.0 新增了签名鉴权，如果在配置文件里设置�
 
 `400 Bad Request` request body 既有 json 又有 form
 
-`401 Unauthorized` 缺少其中一个 header
+`401 Unauthorized` 缺少一个或多个 header
 
 `400 Invalid TIMESTAMP` `TIMESTAMP` 无法解析
 
